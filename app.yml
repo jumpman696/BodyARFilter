@@ -1,0 +1,28 @@
+name: BodyARFilter
+options:
+  bundleIdPrefix: com.custom
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+targets:
+  BodyARFilter:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - AppMain.swift
+      - MainScreen.swift
+      - SpatialARManager.swift
+      - SpatialTracking.swift
+      - SpatialBody.swift
+      - path: Resources
+        optional: true
+    info:
+      path: Info.plist
+      properties:
+        NSCameraUsageDescription: "Used for ARKit full-body tracking, passthrough, and hand gestures"
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UILaunchScreen: {}
+        UIRequiredDeviceCapabilities:
+          - arkit
