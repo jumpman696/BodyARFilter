@@ -41,19 +41,21 @@ jobs:
 
       - name: Build Unsigned App
         run: |
+          set -o pipefail
           xcodebuild -project BodyARFilter.xcodeproj \
             -scheme BodyARFilter \
-            -configuration Release \
+            -configuration Debug \
             -sdk iphoneos \
             -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGN_IDENTITY=""
+            CODE_SIGN_IDENTITY="" \
+            SWIFT_COMPILATION_MODE=singlefile 2>&1 | tee build.log || { tail -n 35 build.log; exit 1; }
 
       - name: Package IPA
         run: |
           mkdir -p Payload
-          cp -r build/Build/Products/Release-iphoneos/BodyARFilter.app Payload/
+          cp -r build/Build/Products/Debug-iphoneos/BodyARFilter.app Payload/
           cp Resources/AppIcon60x60@3x.png Payload/BodyARFilter.app/AppIcon60x60@3x.png
           /usr/libexec/PlistBuddy -c "Add :CFBundleIconFiles array" Payload/BodyARFilter.app/Info.plist || true
           /usr/libexec/PlistBuddy -c "Add :CFBundleIconFiles:0 string AppIcon60x60@3x.png" Payload/BodyARFilter.app/Info.plist || true
