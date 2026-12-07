@@ -1,3 +1,4 @@
+
 name: Build Clean IPA
 
 on:
@@ -25,10 +26,11 @@ jobs:
           fi
 
       - name: Generate Xcode Project
-        run: xcodegen generate --spec config.yml
+        run: xcodegen generate --spec config2.yml
 
       - name: Build Unsigned App
         run: |
+          set -o pipefail
           xcodebuild -project BodyARFilter.xcodeproj \
             -scheme BodyARFilter \
             -configuration Release \
@@ -36,7 +38,8 @@ jobs:
             -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGN_IDENTITY=""
+            CODE_SIGN_IDENTITY="" | grep -E "error:|warning:|BUILD" || true
+          test -d build/Build/Products/Release-iphoneos/BodyARFilter.app
 
       - name: Package IPA
         run: |
