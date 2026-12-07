@@ -7,7 +7,7 @@ targets:
     platform: iOS
     deploymentTarget: "17.0"
     sources:
-      - Sources
+      - .
       - path: Resources
         optional: true
     info:
